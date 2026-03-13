@@ -1,0 +1,23 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: billing-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      missing-topics-fatal: false
+    consumer:
+      group-id: billing-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.sliit.microservices.billingservice.dto
+        spring.json.value.default.type: com.sliit.microservices.billingservice.dto.OrderCreatedEvent
+        spring.json.use.type.headers: false
+
+logging:
+  level:
+    com.sliit.microservices.billingservice: INFO
